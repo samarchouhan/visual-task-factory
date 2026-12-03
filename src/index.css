@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f3f5f4;
+  --color-sheet: #fbfcfb;
+  --color-ink: #0e1b3d;
+  --color-ink-2: #4a5673;
+  --color-rule: #cbd3d8;
+  --color-signal: #2e3bd1;
+  --color-pass: #1b7f52;
+  --color-fail: #c42b55;
+  --color-warn: #8a5a00;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pixel-only barrier: diagonal hatching that drifts while a task runs. */
+.barrier {
+  background-image: linear-gradient(
+    135deg,
+    transparent 44%,
+    var(--color-rule) 44% 56%,
+    transparent 56%
+  );
+  background-size: 9px 9px;
+}
+
+.barrier-live {
+  background-image: linear-gradient(
+    135deg,
+    transparent 44%,
+    var(--color-signal) 44% 56%,
+    transparent 56%
+  );
+  animation: barrier-drift 0.9s linear infinite;
+}
+
+@keyframes barrier-drift {
+  to {
+    background-position: 9px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barrier-live {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.4in;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-deck {
+    display: block !important;
+  }
+
+  .print-slide {
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    min-height: 92vh;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  .print-slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

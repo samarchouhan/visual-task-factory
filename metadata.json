@@ -1,0 +1,6 @@
+{
+  "name": "Visual Task Factory",
+  "description": "Multimodal AI evaluation workbench generating visual benchmarks with independently verified answers, dual-pipeline model isolation, interactive slide pack, and Python SDK export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
