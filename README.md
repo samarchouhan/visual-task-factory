@@ -39,7 +39,7 @@ docker run --rm -p 3000:3000 -e GEMINI_API_KEY="your-gemini-key" visual-task-fac
 ```
 
 ## 5. Companion Python SDK & Mutation Tests
-Download the Python SDK bundle from the **App & Python Export** tab inside the app, then run:
+change folder to /python_sdk and then run:
 ```bash
 pip install -r requirements.txt
 pytest -v
