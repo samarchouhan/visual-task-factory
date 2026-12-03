@@ -1,0 +1,63 @@
+{
+    "exportedAt": "2026-12-03T15:15:07.014Z",
+    "benchmarkSummary": {
+        "totalTasks": 22,
+        "verifiedPassRatePct": 95
+    },
+    "mutationValidationSuite": {
+        "judgeModel": "gemini-decision-1",
+        "ranAt": "2026-12-03T15:15:03.629Z",
+        "oraclePassed": true,
+        "mutantsCaught": 4,
+        "totalMutants": 4,
+        "detectionRatePct": 100,
+        "latencyMs": 515,
+        "cases": [
+            {
+                "id": "oracle_exact",
+                "label": "Oracle Baseline (Exact Match)",
+                "injectedFault": "None (Reference Oracle)",
+                "expectedVerdict": "correct",
+                "actualVerdict": "correct",
+                "confidencePct": 99,
+                "passed": true
+            },
+            {
+                "id": "mutant_off_by_one",
+                "label": "Mutant 1: Counting Error (+1)",
+                "injectedFault": "Off-by-one counting mutation (+1 false object)",
+                "expectedVerdict": "incorrect",
+                "actualVerdict": "incorrect",
+                "confidencePct": 100,
+                "passed": true
+            },
+            {
+                "id": "mutant_axis_misread",
+                "label": "Mutant 2: Axis / Value Misread",
+                "injectedFault": "Swapped peak label and misread Y-axis value",
+                "expectedVerdict": "incorrect",
+                "actualVerdict": "incorrect",
+                "confidencePct": 99,
+                "passed": true
+            },
+            {
+                "id": "mutant_spatial_inversion",
+                "label": "Mutant 3: Spatial Coordinate Swap",
+                "injectedFault": "Transposed Row/Column spatial inversion",
+                "expectedVerdict": "incorrect",
+                "actualVerdict": "incorrect",
+                "confidencePct": 98,
+                "passed": true
+            },
+            {
+                "id": "mutant_hallucination",
+                "label": "Mutant 4: Hallucinated Detail",
+                "injectedFault": "Hallucinated nonexistent color entity",
+                "expectedVerdict": "incorrect",
+                "actualVerdict": "incorrect",
+                "confidencePct": 100,
+                "passed": true
+            }
+        ]
+    }
+}
